@@ -133,6 +133,17 @@ if "private void applyNleeEnvironment(" not in launcher:
     launcher = launcher.replace(method_marker, method + method_marker, 1)
 (app / launcher_rel).write_text(launcher, encoding="utf-8")
 
+# Keep runtime manager entry points in release/debug DEX until they are wired into UI.
+proguard_file="$APP_MODULE/proguard-rules.pro"
+if [[ -f "$proguard_file" ]] && ! grep -q 'com.winlator.nlee.NleeRuntimeInstaller' "$proguard_file"; then
+    cat >> "$proguard_file" <<'RULES'
+
+# NLEE runtime package manager APIs are invoked through Android UI/reflection adapters.
+-keep class com.winlator.nlee.NleeRuntimeInstaller { *; }
+-keep class com.winlator.nlee.NleeRuntimePackageVerifier { *; }
+RULES
+fi
+
 # Add an opt-in toggle and policy selector to Winlator Settings.
 layout_rel = "src/main/res/layout/settings_fragment.xml"
 _, layout = read(layout_rel)
