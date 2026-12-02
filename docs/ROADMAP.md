@@ -17,6 +17,7 @@
 - [x] Add engine APIs to enumerate installed runtime versions, read the active version, and atomically select an installed version (package-store only).
 - [ ] Integrate installer controls into Runtime Manager and add an explicit rollback UI.
 - [ ] Validate installer end-to-end with test archives and failure-injection tests before enabling it for users.
+- [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
