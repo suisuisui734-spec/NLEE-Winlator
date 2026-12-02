@@ -58,6 +58,8 @@ storage_policy_dest = java_dest.with_name("NleeStorageBudgetPolicy.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeStorageBudgetPolicy.java", storage_policy_dest)
 safe_tree_dest = java_dest.with_name("NleeSafeDirectoryTree.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeSafeDirectoryTree.java", safe_tree_dest)
+recovery_dest = java_dest.with_name("NleeInstallRecovery.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeInstallRecovery.java", recovery_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
