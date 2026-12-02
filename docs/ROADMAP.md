@@ -15,7 +15,8 @@
 - [x] Add read-only SHA-256 and TAR.ZST structure verification for optional runtime packages.
 - [x] Add an isolated staged TAR.ZST installer prototype with SHA-256 snapshot verification, path/link rejection, storage checks, and atomic active-pointer update.
 - [x] Add engine APIs to enumerate installed runtime versions, read the active version, and atomically select an installed version (package-store only).
-- [ ] Integrate installer controls into Runtime Manager and add an explicit rollback UI.
+- [x] Add a Runtime Manager dialog with manual `.tar.zst` selection, SHA-256 verification through the installer, component/version/ABI/dependency metadata, installed-version listing, and package-store version activation.
+- [ ] Add an explicit rollback confirmation/history UI and expose package-store state without implying it changes existing Winlator containers.
 - [ ] Validate installer end-to-end with test archives and failure-injection tests before enabling it for users.
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
