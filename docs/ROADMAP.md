@@ -3,7 +3,8 @@
 - [x] Permit a PT_INTERP loader only when it is inside the runtime package or under an explicitly approved system root.
 - [x] Reject unapproved external interpreters and symlinked interpreter paths.
 - [x] Add JVM fixtures for package-contained and unapproved ELF interpreters.
-- [x] Fix the Android diagnostic output so mount and interpreter details render on separate lines.
+- [x] Fix Android diagnostic output formatting and display PT_INTERP plus declared DT_NEEDED libraries.
+- [x] Explicitly label DT_NEEDED entries as unverified rather than claiming Android linker namespace resolution.
 - [x] Preserve the execution-preflight and ELF metadata classes in the APK shrinker rules.
 - [ ] Validate actual Android linker namespace behavior on-device; static ELF checks are not sufficient to authorize launch.
 
