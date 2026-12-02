@@ -48,6 +48,8 @@ discovery_dest = java_dest.with_name("NleeRuntimeDiscovery.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDiscovery.java", discovery_dest)
 verifier_dest = java_dest.with_name("NleeRuntimePackageVerifier.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageVerifier.java", verifier_dest)
+installer_dest = java_dest.with_name("NleeRuntimeInstaller.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeInstaller.java", installer_dest)
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
