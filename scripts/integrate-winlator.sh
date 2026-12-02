@@ -186,6 +186,8 @@ keep_rules = """
 -keep class com.winlator.nlee.NleeRuntimePackageVerifier { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageDialog { *; }
 -keep class com.winlator.nlee.NleeRuntimeLaunchResolver { *; }
+-keep class com.winlator.nlee.NleeRuntimeExecutionPreflight { *; }
+-keep class com.winlator.nlee.NleeElfDynamicInfo { *; }
 -keep class com.winlator.nlee.NleeRuntimeDependencyResolver { *; }
 -keep class com.winlator.nlee.NleeBox64RuntimeLayout { *; }
 """
