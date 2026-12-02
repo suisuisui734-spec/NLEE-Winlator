@@ -47,7 +47,7 @@ jobs:
       - name: Fetch pinned NLEE engine
         run: |
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout c6a07a576aa31d2e73961af9d3378baf2557933f
+          git -C nlee-engine checkout f73558124993bfba7b04c33c2463f0281e450c0a
 
       - name: Run NLEE runtime preflight tests
         run: mvn -B -f nlee-engine/tests/archive-verifier/pom.xml test
