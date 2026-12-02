@@ -46,6 +46,8 @@ java_dest.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeNativeBridge.java", java_dest)
 discovery_dest = java_dest.with_name("NleeRuntimeDiscovery.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDiscovery.java", discovery_dest)
+verifier_dest = java_dest.with_name("NleeRuntimePackageVerifier.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageVerifier.java", verifier_dest)
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
@@ -63,6 +65,7 @@ add_library(nlee_core STATIC
     ${NLEE_ENGINE_ROOT}/nlee-core/src/box64_controller.cpp
     ${NLEE_ENGINE_ROOT}/nlee-core/src/runtime_catalog.cpp
     ${NLEE_ENGINE_ROOT}/nlee-core/src/runtime_inventory.cpp
+    ${NLEE_ENGINE_ROOT}/nlee-core/src/runtime_archive_policy.cpp
 )
 target_include_directories(nlee_core PUBLIC ${NLEE_ENGINE_ROOT}/nlee-core/include)
 target_compile_features(nlee_core PUBLIC cxx_std_17)
