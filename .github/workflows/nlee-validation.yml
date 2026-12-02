@@ -44,6 +44,8 @@ jobs:
 
       - name: Install Android SDK and NDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install CMake and NDK
         run: sdkmanager "cmake;3.22.1" "ndk;27.2.12479018"
