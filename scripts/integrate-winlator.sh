@@ -64,6 +64,8 @@ profile_dest = java_dest.with_name("NleeContainerRuntimeProfile.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeContainerRuntimeProfile.java", profile_dest)
 box64_layout_dest = java_dest.with_name("NleeBox64RuntimeLayout.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeBox64RuntimeLayout.java", box64_layout_dest)
+elf_info_dest = java_dest.with_name("NleeElfDynamicInfo.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeElfDynamicInfo.java", elf_info_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
