@@ -81,8 +81,8 @@ The inventory classifier is also read-only: platform code must still discover ac
 - [x] Host unit tests for version, digest, ABI, dependency, duplicate, and Box64 gate checks.
 - [x] Add runtime catalog source to Android NLEE core build.
 - [x] Read-only runtime discovery adapter for Box64, selected Wine, glibc presence, DXVK, and VKD3D.
-- [ ] Wire discovery results into a runtime inventory screen.
-- [ ] UI for browsing/selecting installed runtime versions.
+- [x] Wire discovery results into a read-only runtime inventory panel in Winlator Settings; select a container to inspect detected component status and refresh the scan.
+- [ ] Runtime activation/selection controls for alternate installed versions (deferred until compatibility validation and safe activation exist).
 - [ ] Verified external runtime installation and rollback.
 
 
@@ -95,3 +95,10 @@ The engine now exposes a read-only inventory classifier:
 - `tests/runtime_inventory_test.cpp`
 
 The classifier distinguishes available, installed, selected, incompatible, and invalid entries. It validates metadata and ABI before allowing an installed package to satisfy another runtime's dependency. It does not scan Winlator directories itself; the Android adapter and UI are the next implementation step. The module is included in the Android CMake integration source list.
+
+
+## Runtime inventory UI — implementation update
+
+The integration patch now adds a read-only inventory panel to Winlator Settings. It lists the existing containers, scans the selected container on selection or refresh, and reports the detected Box64, Wine, glibc, DXVK, and VKD3D status, version when reliably known, and a short diagnostic. The panel does not download, extract, activate, or replace runtimes. Unknown versions remain explicitly marked as unknown; the UI does not infer versions from filenames or DLL presence.
+
+The APK workflow is running for this UI integration. The screen is considered build-validated only after the workflow completes successfully. Device rendering and actual runtime detection still require a physical-device smoke test.
