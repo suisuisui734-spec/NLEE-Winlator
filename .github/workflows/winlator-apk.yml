@@ -100,6 +100,8 @@ jobs:
             <(zstd -dc "$CANDIDATE" | normalize_tar_paths)
           echo "Official and candidate archive paths match." | tee artifacts/package-layout-check.txt
           zstd -dc "$CANDIDATE" | tar -tf - | tee -a artifacts/package-layout-check.txt
+          grep -qx 'usr/local/bin/box64' <(zstd -dc "$CANDIDATE" | tar -tf - | sed 's#^\./##')
+          echo "Required Box64 executable path verified." | tee -a artifacts/package-layout-check.txt
 
       - name: Integrate LTO Box64 into Winlator runtime asset and build candidate APK
         run: |
