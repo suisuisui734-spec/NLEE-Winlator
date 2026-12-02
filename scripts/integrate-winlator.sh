@@ -52,6 +52,8 @@ archive_policy_dest = java_dest.with_name("NleeArchivePathPolicy.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeArchivePathPolicy.java", archive_policy_dest)
 installer_dest = java_dest.with_name("NleeRuntimeInstaller.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeInstaller.java", installer_dest)
+transaction_dest = java_dest.with_name("NleeInstallTransaction.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeInstallTransaction.java", transaction_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
@@ -142,7 +144,7 @@ proguard_path = app / "proguard-rules.pro"
 proguard_rules = proguard_path.read_text(encoding="utf-8") if proguard_path.exists() else ""
 keep_rules = """
 # NLEE runtime package manager APIs.
--keep class com.winlator.nlee.NleeRuntimeInstaller { *; }
+-keep class com.winlator.nlee.NleeRuntimeInstaller { *; }\n-keep class com.winlator.nlee.NleeInstallTransaction { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageVerifier { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageDialog { *; }
 """
