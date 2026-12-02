@@ -294,7 +294,11 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
             sNleeBox64Version.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, options));
             if (selected >= 0 && selected < nleeContainers.size()) {
                 String requested = nleeContainers.get(selected).getExtra(NleeContainerRuntimeProfile.BOX64_VERSION_KEY);
-                int index = options.indexOf(requested);
+                NleeContainerRuntimeProfile.Resolution resolution =
+                        NleeContainerRuntimeProfile.resolveBox64(requested,
+                                NleeRuntimeInstaller.getInstalledVersions(context, "box64"));
+                int index = resolution.status == NleeContainerRuntimeProfile.Status.INSTALLED_SELECTION
+                        ? options.indexOf(resolution.version) : 0;
                 sNleeBox64Version.setSelection(index >= 0 ? index : 0);
             } else sNleeBox64Version.setSelection(0);
         };
@@ -335,12 +339,12 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
             public void onItemSelected(android.widget.AdapterView<?> parent, View itemView, int position, long id) {
                 refreshNleeInventory.run();
                 refreshNleeBox64Versions.run();
-        view.findViewById(R.id.BTNleeOpenPackageManager).setOnClickListener(v ->
-            new com.winlator.nlee.NleeRuntimePackageDialog().show(getParentFragmentManager(), "nlee-runtime-packages"));
             }
             @Override
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
+        view.findViewById(R.id.BTNleeOpenPackageManager).setOnClickListener(v ->
+            new com.winlator.nlee.NleeRuntimePackageDialog().show(getParentFragmentManager(), "nlee-runtime-packages"));
         view.findViewById(R.id.BTNleeRefresh).setOnClickListener(v -> refreshNleeInventory.run());
         refreshNleeInventory.run();
 """
