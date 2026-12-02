@@ -88,7 +88,7 @@ _, launcher = read(launcher_rel)
 if "import com.winlator.nlee.NleeNativeBridge;" not in launcher:
     launcher = launcher.replace(
         "import com.winlator.box64.Box64PresetManager;\n",
-        "import com.winlator.box64.Box64PresetManager;\nimport com.winlator.box64.Box64Utils;\nimport com.winlator.nlee.NleeNativeBridge;\n",
+        "import com.winlator.box64.Box64PresetManager;\nimport com.winlator.box64.Box64Utils;\nimport com.winlator.nlee.NleeNativeBridge;\nimport com.winlator.nlee.NleeRuntimeDiscovery;\n",
         1,
     )
 if "import java.util.Map;" not in launcher:
@@ -160,6 +160,33 @@ layout_insert = """                    <View style="@style/FieldSeparator" />
                         android:text="@string/nlee_box64_compatibility"
                         android:textSize="12sp" />
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nlee_runtime_inventory_title"
+                        android:layout_marginTop="10dp" />
+
+                    <Spinner
+                        style="@style/ComboBox"
+                        android:id="@+id/SNleeContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <Button
+                        android:id="@+id/BTNleeRefresh"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nlee_refresh_inventory" />
+
+                    <TextView
+                        android:id="@+id/TVNleeRuntimeInventory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nlee_inventory_loading"
+                        android:textIsSelectable="true"
+                        android:textSize="12sp"
+                        android:padding="8dp" />
+
                     <View style="@style/FieldSeparator" />
 
                     <CheckBox
@@ -188,6 +215,48 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
         sNleePolicy.setSelection(savedNleePolicy >= 0 && savedNleePolicy < nleePolicies.length ? savedNleePolicy : 0);
         sNleePolicy.setEnabled(cbEnableNlee.isChecked());
         cbEnableNlee.setOnCheckedChangeListener((buttonView, isChecked) -> sNleePolicy.setEnabled(isChecked));
+
+        final Spinner sNleeContainer = view.findViewById(R.id.SNleeContainer);
+        final TextView tvNleeInventory = view.findViewById(R.id.TVNleeRuntimeInventory);
+        final ArrayList<Container> nleeContainers = new ContainerManager(context).getContainers();
+        ArrayList<String> nleeContainerNames = new ArrayList<>();
+        for (Container item : nleeContainers) {
+            nleeContainerNames.add(item.getName() + " (#" + item.id + ")");
+        }
+        if (nleeContainerNames.isEmpty()) nleeContainerNames.add(getString(R.string.nlee_no_containers));
+        sNleeContainer.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, nleeContainerNames));
+
+        Runnable refreshNleeInventory = () -> {
+            int selected = sNleeContainer.getSelectedItemPosition();
+            if (selected < 0 || selected >= nleeContainers.size()) {
+                tvNleeInventory.setText(R.string.nlee_no_containers);
+                return;
+            }
+            Container selectedContainer = nleeContainers.get(selected);
+            StringBuilder report = new StringBuilder();
+            report.append(selectedContainer.getName()).append(" (#").append(selectedContainer.id).append(")\\n");
+            try {
+                for (NleeRuntimeDiscovery.Record record : NleeRuntimeDiscovery.scan(context, selectedContainer)) {
+                    report.append("\\n").append(record.componentId.toUpperCase()).append("  [")
+                        .append(record.status).append("]  ").append(record.version)
+                        .append("\\n").append(record.detail);
+                }
+            }
+            catch (RuntimeException error) {
+                report.append("\\n").append(getString(R.string.nlee_inventory_unavailable));
+            }
+            tvNleeInventory.setText(report.toString());
+        };
+        sNleeContainer.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(android.widget.AdapterView<?> parent, View itemView, int position, long id) {
+                refreshNleeInventory.run();
+            }
+            @Override
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+        view.findViewById(R.id.BTNleeRefresh).setOnClickListener(v -> refreshNleeInventory.run());
+        refreshNleeInventory.run();
 """
 if "final CheckBox cbEnableNlee" not in settings:
     if settings.count(settings_anchor) != 1:
@@ -210,6 +279,11 @@ if '<string name="nlee_engine">' not in strings:
     <string name="nlee_conservative">Conservative</string>
     <string name="nlee_balanced">Balanced</string>
     <string name="nlee_performance">Performance</string>
+    <string name="nlee_runtime_inventory_title">Runtime inventory (read-only)</string>
+    <string name="nlee_refresh_inventory">Refresh runtime inventory</string>
+    <string name="nlee_inventory_loading">Scanning installed runtime files...</string>
+    <string name="nlee_no_containers">No containers found</string>
+    <string name="nlee_inventory_unavailable">Runtime inventory is temporarily unavailable.</string>
 """
     strings_path.write_text(strings.replace("</resources>", additions + "</resources>", 1), encoding="utf-8")
 
