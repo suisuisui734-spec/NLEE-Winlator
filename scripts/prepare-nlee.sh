@@ -6,7 +6,7 @@ DEPS="$ROOT/.deps"
 NLEE_DIR="$DEPS/NLEE-Engine"
 NLEE_URL="https://github.com/suisuisui734-spec/NLEE-Engine.git"
 # Verified upstream commit; update this pin only after reviewing the NLEE change.
-NLEE_COMMIT="c32f167446ebe97d65c7143699a0f2d6e989646e"
+NLEE_COMMIT="711a462a98aa52d23672bc895339603d132a5640"
 
 mkdir -p "$DEPS"
 if [[ ! -d "$NLEE_DIR/.git" ]]; then
