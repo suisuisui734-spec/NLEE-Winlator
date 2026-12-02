@@ -15,9 +15,10 @@
 - [x] Add read-only SHA-256 and TAR.ZST structure verification for optional runtime packages.
 - [x] Add an isolated staged TAR.ZST installer prototype with SHA-256 snapshot verification, path/link rejection, storage checks, and atomic active-pointer update.
 - [x] Add engine APIs to enumerate installed runtime versions, read the active version, and atomically select an installed version (package-store only).
-- [x] Add a Runtime Manager dialog with manual `.tar.zst` selection, SHA-256 verification through the installer, component/version/ABI/dependency metadata, installed-version listing, and package-store version activation.
+- [x] Add a Runtime Manager dialog with manual .tar.zst selection, SHA-256 verification through the installer, component/version/ABI/dependency metadata, installed-version listing, and package-store version activation.
 - [ ] Add an explicit rollback confirmation/history UI and expose package-store state without implying it changes existing Winlator containers.
 - [x] Extend native archive policy to reject file/directory path-tree conflicts and add tests for parent-file collisions, case-insensitive tree conflicts, control characters, aggregate expansion limits, and invalid zero limits.
+- [x] Harden Android TAR.ZST verification against file/directory ancestor conflicts in either archive order and enforce the path limit in UTF-8 bytes.
 - [ ] Add Android TAR.ZST fixture tests and installer failure-injection coverage (truncated Zstandard streams, low storage, symlinked parents, interrupted staging, failed activation, and no partial publication).
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
