@@ -26,6 +26,14 @@ jobs:
       - name: Prepare NLEE source
         run: bash scripts/prepare-nlee.sh
 
+      - name: Run Android archive path policy regression tests
+        run: |
+          mkdir -p build-java-tests
+          javac -d build-java-tests \\
+            .deps/NLEE-Engine/android-bridge/src/main/java/com/winlator/nlee/NleeArchivePathPolicy.java \\
+            .deps/NLEE-Engine/tests/java/com/winlator/nlee/NleeArchivePathPolicyTest.java
+          java -cp build-java-tests com.winlator.nlee.NleeArchivePathPolicyTest
+
       - name: Configure
         run: cmake -S .deps/NLEE-Engine -B build-host -G Ninja -DCMAKE_BUILD_TYPE=Release
 
