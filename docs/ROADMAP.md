@@ -28,6 +28,7 @@
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
 - [x] Add container-scoped Box64 version preference storage and validation with safe fallback to Winlator default; preference is persisted per container but not yet used to execute a separate Box64 binary.
+- [x] Add read-only Box64 package layout inspection: expected executable path, no symlinked path components, executable/readable file, ELF64 little-endian AArch64 machine check; no execution or activation yet.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
 - [ ] Install and smoke-test on the target Android device.
