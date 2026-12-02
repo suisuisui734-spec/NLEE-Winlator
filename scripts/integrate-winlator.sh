@@ -70,6 +70,8 @@ dependency_resolver_dest = java_dest.with_name("NleeRuntimeDependencyResolver.ja
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDependencyResolver.java", dependency_resolver_dest)
 launch_resolver_dest = java_dest.with_name("NleeRuntimeLaunchResolver.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeLaunchResolver.java", launch_resolver_dest)
+execution_preflight_dest = java_dest.with_name("NleeRuntimeExecutionPreflight.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeExecutionPreflight.java", execution_preflight_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
