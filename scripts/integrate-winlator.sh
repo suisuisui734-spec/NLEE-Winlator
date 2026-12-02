@@ -66,6 +66,8 @@ box64_layout_dest = java_dest.with_name("NleeBox64RuntimeLayout.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeBox64RuntimeLayout.java", box64_layout_dest)
 elf_info_dest = java_dest.with_name("NleeElfDynamicInfo.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeElfDynamicInfo.java", elf_info_dest)
+symbol_versions_dest = java_dest.with_name("NleeElfSymbolVersions.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeElfSymbolVersions.java", symbol_versions_dest)
 dependency_resolver_dest = java_dest.with_name("NleeRuntimeDependencyResolver.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDependencyResolver.java", dependency_resolver_dest)
 launch_resolver_dest = java_dest.with_name("NleeRuntimeLaunchResolver.java")
@@ -79,6 +81,8 @@ if "Resolve Box64 runtime dependencies" not in package_dialog_dest.read_text(enc
     raise SystemExit("NLEE Runtime Manager dependency report action is missing")
 if "NleeRuntimeDependencyResolver.inspect" not in package_dialog_dest.read_text(encoding="utf-8"):
     raise SystemExit("NLEE Runtime Manager is not wired to the static dependency resolver")
+if "NleeElfSymbolVersions.inspect" not in package_dialog_dest.read_text(encoding="utf-8"):
+    raise SystemExit("NLEE Runtime Manager is missing GNU ABI version diagnostics")
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
@@ -192,7 +196,7 @@ keep_rules = """
 -keep class com.winlator.nlee.NleeRuntimePackageDialog { *; }
 -keep class com.winlator.nlee.NleeRuntimeLaunchResolver { *; }
 -keep class com.winlator.nlee.NleeRuntimeExecutionPreflight { *; }
--keep class com.winlator.nlee.NleeElfDynamicInfo { *; }
+-keep class com.winlator.nlee.NleeElfDynamicInfo { *; }\n-keep class com.winlator.nlee.NleeElfSymbolVersions { *; }
 -keep class com.winlator.nlee.NleeRuntimeDependencyResolver { *; }
 -keep class com.winlator.nlee.NleeBox64RuntimeLayout { *; }
 """
