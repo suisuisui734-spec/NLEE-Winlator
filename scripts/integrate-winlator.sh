@@ -200,10 +200,10 @@ if "android:id=\"@+id/CBEnableNlee\"" not in layout:
 settings_rel = "src/main/java/com/winlator/SettingsFragment.java"
 _, settings = read(settings_rel)
 if "import com.winlator.nlee.NleeRuntimeDiscovery;" not in settings:
-    import_anchor = "import com.winlator.container.ContainerManager;\\n"
+    import_anchor = "import com.winlator.container.ContainerManager;\n"
     if import_anchor not in settings:
         raise SystemExit("Cannot identify ContainerManager import in SettingsFragment")
-    settings = settings.replace(import_anchor, import_anchor + "import com.winlator.nlee.NleeRuntimeDiscovery;\\n", 1)
+    settings = settings.replace(import_anchor, import_anchor + "import com.winlator.nlee.NleeRuntimeDiscovery;\n", 1)
 settings_anchor = "        loadBox64PresetSpinner(view, sBox64Preset);\n"
 settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
 
