@@ -5,14 +5,22 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEPS="$ROOT/.deps"
 NLEE_DIR="$DEPS/NLEE-Engine"
 NLEE_URL="https://github.com/suisuisui734-spec/NLEE-Engine.git"
+# Verified upstream commit; update this pin only after reviewing the NLEE change.
+NLEE_COMMIT="16ff972cf41859efad6d70d07b7e4f149a0eb08a"
 
 mkdir -p "$DEPS"
 if [[ ! -d "$NLEE_DIR/.git" ]]; then
-  git clone --filter=blob:none "$NLEE_URL" "$NLEE_DIR"
-else
-  git -C "$NLEE_DIR" fetch --prune origin
+  git init "$NLEE_DIR"
+  git -C "$NLEE_DIR" remote add origin "$NLEE_URL"
 fi
 
-git -C "$NLEE_DIR" checkout --detach origin/main
-printf 'NLEE source: '
-git -C "$NLEE_DIR" rev-parse HEAD
+git -C "$NLEE_DIR" fetch --depth=1 origin "$NLEE_COMMIT"
+git -C "$NLEE_DIR" checkout --detach FETCH_HEAD
+
+ACTUAL="$(git -C "$NLEE_DIR" rev-parse HEAD)"
+if [[ "$ACTUAL" != "$NLEE_COMMIT" ]]; then
+  echo "NLEE revision mismatch: expected $NLEE_COMMIT, got $ACTUAL" >&2
+  exit 1
+fi
+
+printf 'Pinned NLEE source: %s\n' "$ACTUAL"
