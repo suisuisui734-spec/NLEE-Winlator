@@ -47,7 +47,7 @@ jobs:
       - name: Fetch pinned NLEE engine
         run: |
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout 2dd08baf82601714b9cb7d07b3de2617647afd65
+          git -C nlee-engine checkout e1e13504d6da7bfe801fa161a0a7e726f6aa5d35
 
       - name: Run NLEE runtime preflight tests
         run: mvn -B -f nlee-engine/tests/archive-verifier/pom.xml test
@@ -75,7 +75,7 @@ jobs:
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeInstallRecovery;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeContainerRuntimeProfile;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeBox64RuntimeLayout;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfDynamicInfo;'
+          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfDynamicInfo;'\n          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfSymbolVersions;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeDependencyResolver;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeLaunchResolver;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeExecutionPreflight;'
