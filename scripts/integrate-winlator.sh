@@ -163,6 +163,9 @@ keep_rules = """
 -keep class com.winlator.nlee.NleeRuntimeInstaller { *; }\n-keep class com.winlator.nlee.NleeInstallTransaction { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageVerifier { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageDialog { *; }
+-keep class com.winlator.nlee.NleeRuntimeLaunchResolver { *; }
+-keep class com.winlator.nlee.NleeRuntimeDependencyResolver { *; }
+-keep class com.winlator.nlee.NleeBox64RuntimeLayout { *; }
 """
 if "com.winlator.nlee.NleeRuntimeInstaller" not in proguard_rules:
     proguard_path.write_text(proguard_rules.rstrip() + "\n\n" + keep_rules.lstrip(), encoding="utf-8")
