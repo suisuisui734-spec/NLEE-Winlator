@@ -62,3 +62,24 @@ Before enabling installation:
 ## Current baseline
 
 The first ARM64 debug APK build completed successfully on 2026-12-02. The workflow verified that `lib/arm64-v8a/libnlee_jni.so` is present and uploaded the debug APK artifact. This does not yet prove runtime installation, successful game launch, or a performance improvement on a physical device.
+
+## Implemented in the engine
+
+The NLEE-Engine now contains a read-only C++ runtime metadata validator:
+
+- `nlee-core/include/nlee/runtime_catalog.h`
+- `nlee-core/src/runtime_catalog.cpp`
+- `tests/runtime_catalog_test.cpp`
+
+It validates the known component IDs, version-token syntax, SHA-256 syntax, package ABI, duplicate components, dependency presence, and the currently audited Box64 version gate (0.4.4). The host CMake test suite passed for this implementation. The Android integration script also includes the catalog source in `nlee_core`.
+
+This is not yet a package downloader, archive extractor, runtime inventory UI, or installer. The SHA-256 value is validated as metadata here; actual package bytes must still be hashed before any future installation. Signature verification, archive traversal protection, staging, activation, and rollback remain mandatory before installation is enabled.
+
+## Current implementation status
+
+- [x] Runtime metadata model and validator.
+- [x] Host unit tests for version, digest, ABI, dependency, duplicate, and Box64 gate checks.
+- [x] Add runtime catalog source to Android NLEE core build.
+- [ ] Runtime inventory from live Winlator containers.
+- [ ] UI for browsing/selecting installed runtime versions.
+- [ ] Verified external runtime installation and rollback.
