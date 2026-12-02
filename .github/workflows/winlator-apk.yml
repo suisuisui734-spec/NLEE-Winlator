@@ -1,9 +1,12 @@
-name: Winlator ARM64 baseline APK
+name: NLEE Winlator Box64 LTO candidate APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, cleanup/minimal-box64-path]
+    branches:
+      - main
+      - cleanup/minimal-box64-path
+      - nlee/box64-lto-apk-candidate
     paths:
       - ".github/workflows/winlator-apk.yml"
 
@@ -12,9 +15,9 @@ permissions:
 
 jobs:
   build-arm64:
-    name: Build clean upstream Winlator APK
-    runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    name: Build baseline and NLEE Box64 LTO candidate APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - name: Checkout integration repository
         uses: actions/checkout@v4
@@ -30,9 +33,13 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Android build packages
+      - name: Install Android and ARM64 build packages
         run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake make gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+            libc6-dev-arm64-cross python3 git zstd file
 
       - name: Fetch pinned official Winlator source
         run: |
@@ -41,23 +48,97 @@ jobs:
           git -C upstream submodule update --init --recursive
           test "$(git -C upstream/app rev-parse HEAD)" = "a030f552f452158a2db64fdb32b490fa19c0b48d"
 
-      - name: Build untouched upstream APK
+      - name: Build untouched upstream baseline APK
         run: |
           cd upstream/app
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleDebug
+          APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK" && test -s "$APK"
+          mkdir -p ../../artifacts
+          cp "$APK" ../../artifacts/Winlator-upstream-baseline-arm64-debug.apk
 
-      - name: Verify APK exists
+      - name: Build Box64 0.4.4 ARM64 glibc LTO candidate
         run: |
-          APK="$(find upstream/app/app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
-          test -n "$APK"
-          test -s "$APK"
-          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
+          set -euo pipefail
+          git clone --depth 1 --branch v0.4.4 https://github.com/ptitSeb/box64.git box64-src
+          git -C box64-src rev-parse HEAD | tee artifacts/box64-source-commit.txt
+          cmake -S box64-src -B build-box64-lto \
+            -DCMAKE_SYSTEM_NAME=Linux \
+            -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+            -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
+            -DCMAKE_ASM_COMPILER=aarch64-linux-gnu-gcc \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_FLAGS_RELEASE="-O3 -DNDEBUG -flto" \
+            -DCMAKE_EXE_LINKER_FLAGS="-flto" \
+            -DARM64=ON \
+            -DWINLATOR_GLIBC=ON \
+            -DNO_CONF_INSTALL=ON \
+            -DNO_LIB_INSTALL=ON
+          cmake --build build-box64-lto --target box64 --parallel 2
+          mkdir -p box64-package/usr/local/bin
+          cp build-box64-lto/box64 box64-package/usr/local/bin/box64
+          aarch64-linux-gnu-strip --strip-unneeded box64-package/usr/local/bin/box64
+          file box64-package/usr/local/bin/box64
+          aarch64-linux-gnu-readelf -h box64-package/usr/local/bin/box64 | grep -E 'Class:|Machine:'
+          sha256sum box64-package/usr/local/bin/box64 | tee artifacts/box64-lto-binary.sha256
+          tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
+            -C box64-package -cf - usr | zstd -T0 -19 -o artifacts/box64-0.4.4-nlee-lto.tzst
+
+      - name: Verify candidate package layout against official Winlator asset
+        run: |
+          set -euo pipefail
+          OFFICIAL="upstream/app/app/src/main/assets/box64/box64-0.4.4.tzst"
+          CANDIDATE="artifacts/box64-0.4.4-nlee-lto.tzst"
+          zstd -t "$OFFICIAL"
+          zstd -t "$CANDIDATE"
+          diff -u \
+            <(zstd -dc "$OFFICIAL" | tar -tf - | sort) \
+            <(zstd -dc "$CANDIDATE" | tar -tf - | sort)
+          echo "Official and candidate archive paths match." | tee artifacts/package-layout-check.txt
+          zstd -dc "$CANDIDATE" | tar -tf - | tee -a artifacts/package-layout-check.txt
+
+      - name: Integrate LTO Box64 into Winlator runtime asset and build candidate APK
+        run: |
+          set -euo pipefail
+          cp artifacts/box64-0.4.4-nlee-lto.tzst \
+            upstream/app/app/src/main/assets/box64/box64-0.4.4.tzst
+          cd upstream/app
+          ./gradlew --no-daemon clean :app:assembleDebug
+          APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK" && test -s "$APK"
+          cp "$APK" ../../artifacts/Winlator-NLEE-Box64-LTO-candidate-arm64-debug.apk
+          cd ../..
+          sha256sum artifacts/*.apk | tee artifacts/apk-sha256.txt
+          {
+            echo "Winlator baseline source commit: 30aafbdb9eea47b92669201621e03cd2cf04540d"
+            echo "Winlator app submodule commit: a030f552f452158a2db64fdb32b490fa19c0b48d"
+            echo "Box64 source tag: v0.4.4"
+            echo "Box64 source commit: $(cat artifacts/box64-source-commit.txt)"
+            echo "Candidate compiler flags: -O3 -DNDEBUG -flto"
+            echo "Candidate runtime asset: app/src/main/assets/box64/box64-0.4.4.tzst"
+            echo "The candidate APK replaces the bundled Box64 binary with the ARM64 Linux/glibc LTO build."
+            echo "No real-device FPS improvement is claimed; physical A/B testing is still required."
+          } | tee artifacts/BUILD-REPORT.txt
 
       - name: Upload baseline APK
         uses: actions/upload-artifact@v4
         with:
-          name: Winlator-upstream-arm64-debug
-          path: ${{ env.APK_PATH }}
+          name: Winlator-upstream-baseline-arm64-debug
+          path: artifacts/Winlator-upstream-baseline-arm64-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload NLEE Box64 LTO candidate APK and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: Winlator-NLEE-Box64-LTO-candidate-arm64-debug
+          path: |
+            artifacts/Winlator-NLEE-Box64-LTO-candidate-arm64-debug.apk
+            artifacts/BUILD-REPORT.txt
+            artifacts/apk-sha256.txt
+            artifacts/box64-lto-binary.sha256
+            artifacts/package-layout-check.txt
+            artifacts/box64-source-commit.txt
           if-no-files-found: error
           retention-days: 14
