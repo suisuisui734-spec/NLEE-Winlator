@@ -10,7 +10,7 @@
 - [x] Add an ARM64 APK workflow and APK JNI-library verification.
 - [x] Complete the first end-to-end ARM64 debug APK build and verify lib/arm64-v8a/libnlee_jni.so is packaged.
 - [ ] Add automated integration tests for launch fallback and user override precedence.
-- [ ] Implement the NLEE Runtime Catalog (read-only inventory and compatibility validation).
+- [x] Implement the NLEE Runtime Catalog metadata API and compatibility validator (read-only; inventory UI remains pending).
 - [ ] Implement signed/checksummed, optional runtime installation with rollback.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
