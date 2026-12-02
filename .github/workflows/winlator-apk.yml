@@ -47,7 +47,7 @@ jobs:
       - name: Fetch pinned NLEE engine
         run: |
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout 8bcb5fb9a14e630434ddf4ef6d679e4ec9548f96
+          git -C nlee-engine checkout 8e8e9e57597aadc4f1c9803ef55c8d3628a567e5
 
       - name: Apply NLEE integration
         run: bash scripts/integrate-winlator.sh "$GITHUB_WORKSPACE/upstream/app" "$GITHUB_WORKSPACE/nlee-engine"
