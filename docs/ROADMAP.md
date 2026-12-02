@@ -1,3 +1,13 @@
+## Runtime Manager dependency report
+
+- [x] Add a dedicated Box64 dependency-resolution action to Runtime Manager.
+- [x] Display resolved, missing, incompatible, and unsafe dependency entries.
+- [x] Display PT_INTERP status and explicitly label the result as static package-level analysis.
+- [x] Keep Android linker namespace, symbol-version, SELinux, and actual launch checks out of the readiness claim.
+- [x] Keep runtime execution and container mutation disabled.
+- [ ] Build and validate the integrated APK with the updated Engine pin.
+- [ ] Perform controlled device diagnostics before any alternate Box64 execution is considered.
+
 ## Guest PT_INTERP path resolution and CI correction
 
 - [x] Resolve absolute ELF PT_INTERP paths against the runtime package root first.
