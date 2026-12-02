@@ -49,6 +49,9 @@ jobs:
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
           git -C nlee-engine checkout 40641cad483c2ef42f6c0dc2d892b925fe07082a
 
+      - name: Run NLEE runtime preflight tests
+        run: mvn -B -f nlee-engine/tests/archive-verifier/pom.xml test
+
       - name: Apply NLEE integration
         run: bash scripts/integrate-winlator.sh "$GITHUB_WORKSPACE/upstream/app" "$GITHUB_WORKSPACE/nlee-engine"
 
