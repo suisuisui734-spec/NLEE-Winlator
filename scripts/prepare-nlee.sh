@@ -5,8 +5,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEPS="$ROOT/.deps"
 NLEE_DIR="$DEPS/NLEE-Engine"
 NLEE_URL="https://github.com/suisuisui734-spec/NLEE-Engine.git"
-# Verified upstream commit; update this pin only after reviewing the NLEE change.
-NLEE_COMMIT="c806cdff03245f6d193d5955fe684fb4da008a2f"
+# Pin reviewed Android archive-tree validation and native policy together.
+NLEE_COMMIT="747d67b3fedd2e2a3a1e49e306a15f40574ccf88"
 
 mkdir -p "$DEPS"
 if [[ ! -d "$NLEE_DIR/.git" ]]; then
@@ -23,4 +23,4 @@ if [[ "$ACTUAL" != "$NLEE_COMMIT" ]]; then
   exit 1
 fi
 
-printf 'Pinned NLEE source: %s\n' "$ACTUAL"
+printf 'Pinned NLEE source: %s\\n' "$ACTUAL"
