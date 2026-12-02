@@ -3,7 +3,7 @@ name: Winlator ARM64 baseline APK
 on:
   workflow_dispatch:
   push:
-    branches: [cleanup/minimal-box64-path]
+    branches: [main, cleanup/minimal-box64-path]
     paths:
       - ".github/workflows/winlator-apk.yml"
 
