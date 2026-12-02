@@ -74,6 +74,11 @@ execution_preflight_dest = java_dest.with_name("NleeRuntimeExecutionPreflight.ja
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeExecutionPreflight.java", execution_preflight_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
+# Guard the Runtime Manager dependency-report integration against stale engine snapshots.
+if "Resolve Box64 runtime dependencies" not in package_dialog_dest.read_text(encoding="utf-8"):
+    raise SystemExit("NLEE Runtime Manager dependency report action is missing")
+if "NleeRuntimeDependencyResolver.inspect" not in package_dialog_dest.read_text(encoding="utf-8"):
+    raise SystemExit("NLEE Runtime Manager is not wired to the static dependency resolver")
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
