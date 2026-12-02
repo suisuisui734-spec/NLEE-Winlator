@@ -15,6 +15,10 @@ The engine now contains `NleeRuntimeInstaller`:
 - Stores optional runtime files under app-private `filesDir/nlee-runtimes`; it does not modify a container prefix or the base APK payload.
 - Enforces the current NLEE Box64 policy gate: only Box64 0.4.4 is accepted.
 
+## Runtime version selection API (engine only)
+
+The engine now exposes `getInstalledVersions`, `getActiveVersion`, and `activateInstalledVersion`. These APIs enumerate app-private version directories and atomically switch the NLEE package-store active pointer to an already-installed version. They do not alter Winlator containers or the active rootfs, and no user-facing rollback control is wired yet. This API still requires automated tests and Android validation.
+
 ## Not yet enabled in the app
 
 This is an installer engine/API prototype, not a finished user-facing runtime manager. The following remain before release:
