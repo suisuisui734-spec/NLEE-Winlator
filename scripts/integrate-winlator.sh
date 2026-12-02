@@ -155,6 +155,26 @@ if "private void applyNleeEnvironment(" not in launcher:
     launcher = launcher.replace(method_marker, method + method_marker, 1)
 (app / launcher_rel).write_text(launcher, encoding="utf-8")
 
+# Assert the launch boundary: NLEE policy is applied after Winlator's Box64 preset,
+# but before per-container/user overrides and the final process execution.
+nlee_call = "        applyNleeEnvironment(envVars);"
+box64_call = "        addBox64EnvVars(envVars);"
+user_merge = "this.envVars"
+process_exec = "ProcessHelper.exec("
+if launcher.count(nlee_call) != 1:
+    raise SystemExit("Expected exactly one NLEE environment call")
+if launcher.count(box64_call) != 1:
+    raise SystemExit("Expected exactly one Winlator Box64 preset call")
+nlee_pos = launcher.index(nlee_call)
+if not (launcher.index(box64_call) < nlee_pos):
+    raise SystemExit("NLEE policy must follow the Winlator Box64 preset")
+merge_pos = launcher.find(user_merge, nlee_pos)
+exec_pos = launcher.find(process_exec, nlee_pos)
+if merge_pos < 0 or exec_pos < 0 or not (nlee_pos < merge_pos < exec_pos):
+    raise SystemExit("Launch boundary changed: user/container overrides must follow NLEE and precede ProcessHelper.exec")
+if "NleeRuntimeLaunchResolver.inspect(" in launcher:
+    raise SystemExit("Dry-run runtime resolver must not be wired into live execution yet")
+
 # Keep runtime manager entry points in DEX until the settings UI invokes them.
 proguard_path = app / "proguard-rules.pro"
 proguard_rules = proguard_path.read_text(encoding="utf-8") if proguard_path.exists() else ""
