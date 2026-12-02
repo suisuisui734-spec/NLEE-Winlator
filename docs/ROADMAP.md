@@ -28,7 +28,7 @@
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
 - [x] Add container-scoped Box64 version preference storage and validation with safe fallback to Winlator default; preference is persisted per container but not yet used to execute a separate Box64 binary.
-- [x] Add Box64 package layout inspection and reject installation unless `usr/local/bin/box64` is a readable/executable ELF64 little-endian AArch64 binary with no symlinked path components.\n- [x] Parse bounded ELF64 program/dynamic tables and report `PT_INTERP`, `DT_NEEDED`, `DT_RPATH`, and `DT_RUNPATH` metadata; this is inspection only and does not resolve libraries or launch Box64.
+- [x] Add Box64 package layout inspection and reject installation unless `usr/local/bin/box64` is a readable/executable ELF64 little-endian AArch64 binary with no symlinked path components.\n- [x] Parse bounded ELF64 program/dynamic tables and report `PT_INTERP`, `DT_NEEDED`, `DT_RPATH`, and `DT_RUNPATH` metadata; this is inspection only and does not launch Box64.\n- [x] Add a conservative static dependency preflight that checks transitive `DT_NEEDED` libraries, ELF64/AArch64 ABI, package-contained search paths, and explicitly approved system interpreter roots. It does not load or execute the candidate.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
 - [ ] Install and smoke-test on the target Android device.
