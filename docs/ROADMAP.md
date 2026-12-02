@@ -23,6 +23,7 @@
 - [x] Add Maven-hosted compressed TAR.ZST verifier fixtures for valid archives, digest mismatch, truncated Zstandard data, symbolic/hard links, traversal, duplicate/case-colliding paths, and file/directory ancestor conflicts.
 - [x] Add injectable runtime publication boundary and JVM failure-injection tests for publication failure, activation failure, preservation of the old active pointer, and cleanup of an unpublished version.\n- [x] Add a shared overflow-safe storage/expansion budget policy and JVM boundary tests for free-space reserve, exact expansion limits, negative values, and integer-overflow cases.
 - [x] Extract safe staging-directory creation into an injectable policy and add JVM tests for symlinked parents, root escape, and interrupted directory creation.
+- [x] Add startup recovery for stale installer-owned snapshots, staging directories, and temporary activation records; preserve active pointers, installed versions, recent artifacts, and unknown directories. Add JVM regression tests.
 - [ ] Add filesystem/storage adapter tests for low storage, symlinked parents, interrupted extraction, and device-level atomic rename behavior.
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
