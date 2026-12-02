@@ -66,6 +66,8 @@ box64_layout_dest = java_dest.with_name("NleeBox64RuntimeLayout.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeBox64RuntimeLayout.java", box64_layout_dest)
 elf_info_dest = java_dest.with_name("NleeElfDynamicInfo.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeElfDynamicInfo.java", elf_info_dest)
+dependency_resolver_dest = java_dest.with_name("NleeRuntimeDependencyResolver.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDependencyResolver.java", dependency_resolver_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
