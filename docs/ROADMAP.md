@@ -27,6 +27,7 @@
 - [ ] Add filesystem/storage adapter tests for low storage, symlinked parents, interrupted extraction, and device-level atomic rename behavior.
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
+- [x] Add container-scoped Box64 version preference storage and validation with safe fallback to Winlator default; preference is persisted per container but not yet used to execute a separate Box64 binary.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
 - [ ] Install and smoke-test on the target Android device.
