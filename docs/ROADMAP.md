@@ -12,7 +12,9 @@
 - [ ] Add automated integration tests for launch fallback and user override precedence.
 - [x] Implement the NLEE Runtime Catalog metadata API and compatibility validator.
 - [x] Add a read-only per-container runtime inventory panel for detected Box64, Wine, glibc, DXVK, and VKD3D.
-- [ ] Implement signed/checksummed, optional runtime installation with rollback.
+- [x] Add read-only SHA-256 and TAR.ZST structure verification for optional runtime packages.
+- [ ] Implement safe staged extraction, activation, and rollback (not enabled yet).
+- [ ] Add publisher signature verification where upstream signing metadata is available.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
 - [ ] Add Wine/glibc runtime profiles with isolated container data.
 - [ ] Install and smoke-test on the target Android device.
