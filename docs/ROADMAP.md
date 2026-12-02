@@ -1,3 +1,12 @@
+## ELF interpreter compatibility hardening
+
+- [x] Permit a PT_INTERP loader only when it is inside the runtime package or under an explicitly approved system root.
+- [x] Reject unapproved external interpreters and symlinked interpreter paths.
+- [x] Add JVM fixtures for package-contained and unapproved ELF interpreters.
+- [x] Fix the Android diagnostic output so mount and interpreter details render on separate lines.
+- [x] Preserve the execution-preflight and ELF metadata classes in the APK shrinker rules.
+- [ ] Validate actual Android linker namespace behavior on-device; static ELF checks are not sufficient to authorize launch.
+
 ## Android runtime execution preflight
 
 - [x] Add a read-only check for app-private runtime path containment and symlink rejection.
