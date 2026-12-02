@@ -219,6 +219,21 @@ layout_insert = """                    <View style="@style/FieldSeparator" />
                         android:textSize="12sp"
                         android:padding="8dp" />
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Box64 runtime preference for selected container" />
+                    <Spinner
+                        style="@style/ComboBox"
+                        android:id="@+id/SNleeBox64Version"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                    <Button
+                        android:id="@+id/BTNleeSaveBox64Version"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Save container runtime preference" />
+
                     <Button
                         android:id="@+id/BTNleeOpenPackageManager"
                         android:layout_width="match_parent"
@@ -241,7 +256,9 @@ if "import com.winlator.nlee.NleeRuntimeDiscovery;" not in settings:
     import_anchor = "import com.winlator.container.ContainerManager;\n"
     if import_anchor not in settings:
         raise SystemExit("Cannot identify ContainerManager import in SettingsFragment")
-    settings = settings.replace(import_anchor, import_anchor + "import com.winlator.nlee.NleeRuntimeDiscovery;\n", 1)
+    settings = settings.replace(import_anchor, import_anchor + "import com.winlator.nlee.NleeRuntimeDiscovery;\nimport com.winlator.nlee.NleeRuntimeInstaller;\nimport com.winlator.nlee.NleeContainerRuntimeProfile;\n", 1)
+    if "import com.winlator.nlee.NleeRuntimeInstaller;" not in settings:
+        settings = settings.replace("import com.winlator.nlee.NleeRuntimeDiscovery;\n", "import com.winlator.nlee.NleeRuntimeDiscovery;\nimport com.winlator.nlee.NleeRuntimeInstaller;\nimport com.winlator.nlee.NleeContainerRuntimeProfile;\n", 1)
 settings_anchor = "        loadBox64PresetSpinner(view, sBox64Preset);\n"
 settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
 
@@ -268,6 +285,29 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
         }
         if (nleeContainerNames.isEmpty()) nleeContainerNames.add(getString(R.string.nlee_no_containers));
         sNleeContainer.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, nleeContainerNames));
+        final Spinner sNleeBox64Version = view.findViewById(R.id.SNleeBox64Version);
+        Runnable refreshNleeBox64Versions = () -> {
+            int selected = sNleeContainer.getSelectedItemPosition();
+            ArrayList<String> options = new ArrayList<>();
+            options.add("(Use Winlator default)");
+            options.addAll(NleeRuntimeInstaller.getInstalledVersions(context, "box64"));
+            sNleeBox64Version.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, options));
+            if (selected >= 0 && selected < nleeContainers.size()) {
+                String requested = nleeContainers.get(selected).getExtra(NleeContainerRuntimeProfile.BOX64_VERSION_KEY);
+                int index = options.indexOf(requested);
+                sNleeBox64Version.setSelection(index >= 0 ? index : 0);
+            } else sNleeBox64Version.setSelection(0);
+        };
+        view.findViewById(R.id.BTNleeSaveBox64Version).setOnClickListener(v -> {
+            int selected = sNleeContainer.getSelectedItemPosition();
+            if (selected < 0 || selected >= nleeContainers.size()) return;
+            String choice = String.valueOf(sNleeBox64Version.getSelectedItem());
+            nleeContainers.get(selected).putExtra(NleeContainerRuntimeProfile.BOX64_VERSION_KEY,
+                    choice.equals("(Use Winlator default)") ? null : choice);
+            nleeContainers.get(selected).saveData();
+            tvNleeInventory.setText("Preference saved per container. This setting is not yet used to execute a separate Box64 binary; Winlator keeps its original runtime.");
+        });
+        refreshNleeBox64Versions.run();
 
         Runnable refreshNleeInventory = () -> {
             int selected = sNleeContainer.getSelectedItemPosition();
@@ -294,6 +334,7 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
             @Override
             public void onItemSelected(android.widget.AdapterView<?> parent, View itemView, int position, long id) {
                 refreshNleeInventory.run();
+                refreshNleeBox64Versions.run();
         view.findViewById(R.id.BTNleeOpenPackageManager).setOnClickListener(v ->
             new com.winlator.nlee.NleeRuntimePackageDialog().show(getParentFragmentManager(), "nlee-runtime-packages"));
             }
