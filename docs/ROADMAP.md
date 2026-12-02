@@ -14,7 +14,8 @@
 - [x] Add a read-only per-container runtime inventory panel for detected Box64, Wine, glibc, DXVK, and VKD3D.
 - [x] Add read-only SHA-256 and TAR.ZST structure verification for optional runtime packages.
 - [x] Add an isolated staged TAR.ZST installer prototype with SHA-256 snapshot verification, path/link rejection, storage checks, and atomic active-pointer update.
-- [ ] Integrate installer controls into Runtime Manager and add an explicit rollback UI/API.
+- [x] Add engine APIs to enumerate installed runtime versions, read the active version, and atomically select an installed version (package-store only).
+- [ ] Integrate installer controls into Runtime Manager and add an explicit rollback UI.
 - [ ] Validate installer end-to-end with test archives and failure-injection tests before enabling it for users.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
