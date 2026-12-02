@@ -40,7 +40,7 @@ jobs:
       - name: Fetch pinned official Winlator source and submodules
         run: |
           git clone https://github.com/brunodev85/winlator.git upstream
-          git -C upstream checkout 30aafbdb9eea47b92669201621e03cd2cf04540d
+          git -C upstream checkout fbaf58d4a6d1968c53423312c8b7d0679e16b333
           git -C upstream submodule update --init --recursive
           test "$(git -C upstream/app rev-parse HEAD)" = "a030f552f452158a2db64fdb32b490fa19c0b48d"
 
