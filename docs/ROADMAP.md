@@ -1,3 +1,14 @@
+## Android runtime execution preflight
+
+- [x] Add a read-only check for app-private runtime path containment and symlink rejection.
+- [x] Check executable mode bits and directory traversal permissions.
+- [x] Parse Android mountinfo and block a runtime on a matching `noexec` mount.
+- [x] Report the ELF interpreter without executing the binary.
+- [x] Expose the check in the runtime package manager for an installed Box64 package.
+- [x] Run JVM compatibility tests before the ARM64 APK build in CI.
+- [ ] Validate on a real Android device; SELinux and actual process execution are not proven by static checks.
+- [ ] Do not connect alternate Box64 to live game launch until device tests and dynamic-linker validation pass.
+
 ## Launch boundary safeguards
 
 - [x] Add integration-time assertions that NLEE environment policy follows the Winlator Box64 preset.
