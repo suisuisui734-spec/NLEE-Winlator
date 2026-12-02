@@ -50,6 +50,8 @@ verifier_dest = java_dest.with_name("NleeRuntimePackageVerifier.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageVerifier.java", verifier_dest)
 installer_dest = java_dest.with_name("NleeRuntimeInstaller.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeInstaller.java", installer_dest)
+package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
@@ -140,6 +142,7 @@ keep_rules = """
 # NLEE runtime package manager APIs.
 -keep class com.winlator.nlee.NleeRuntimeInstaller { *; }
 -keep class com.winlator.nlee.NleeRuntimePackageVerifier { *; }
+-keep class com.winlator.nlee.NleeRuntimePackageDialog { *; }
 """
 if "com.winlator.nlee.NleeRuntimeInstaller" not in proguard_rules:
     proguard_path.write_text(proguard_rules.rstrip() + "\n\n" + keep_rules.lstrip(), encoding="utf-8")
@@ -203,6 +206,12 @@ layout_insert = """                    <View style="@style/FieldSeparator" />
                         android:textIsSelectable="true"
                         android:textSize="12sp"
                         android:padding="8dp" />
+
+                    <Button
+                        android:id="@+id/BTNleeOpenPackageManager"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nlee_open_package_manager" />
 
                     <View style="@style/FieldSeparator" />
 
@@ -273,6 +282,8 @@ settings_add = """        loadBox64PresetSpinner(view, sBox64Preset);
             @Override
             public void onItemSelected(android.widget.AdapterView<?> parent, View itemView, int position, long id) {
                 refreshNleeInventory.run();
+        view.findViewById(R.id.BTNleeOpenPackageManager).setOnClickListener(v ->
+            new com.winlator.nlee.NleeRuntimePackageDialog().show(getParentFragmentManager(), "nlee-runtime-packages"));
             }
             @Override
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
@@ -306,6 +317,7 @@ if '<string name="nlee_engine">' not in strings:
     <string name="nlee_inventory_loading">Scanning installed runtime files...</string>
     <string name="nlee_no_containers">No containers found</string>
     <string name="nlee_inventory_unavailable">Runtime inventory is temporarily unavailable.</string>
+    <string name="nlee_open_package_manager">Open runtime package manager</string>
 """
     strings_path.write_text(strings.replace("</resources>", additions + "</resources>", 1), encoding="utf-8")
 
