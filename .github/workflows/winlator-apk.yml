@@ -1,29 +1,26 @@
-name: NLEE Winlator ARM64 APK
+name: Winlator ARM64 baseline APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, cleanup/minimal-box64-path]
     paths:
-      - "scripts/integrate-winlator.sh"
-      - "scripts/prepare-nlee.sh"
       - ".github/workflows/winlator-apk.yml"
-      - "docs/UPSTREAM-INTEGRATION.md"
 
 permissions:
   contents: read
 
 jobs:
   build-arm64:
-    name: Build Winlator with NLEE (arm64-v8a)
+    name: Build clean upstream Winlator APK
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:
-      - name: Checkout NLEE-Winlator integration scripts
-        uses: actions/checkout@v5
+      - name: Checkout integration repository
+        uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
@@ -33,58 +30,34 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install pinned Android build packages
+      - name: Install Android build packages
         run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
 
-      - name: Fetch pinned official Winlator source and submodules
+      - name: Fetch pinned official Winlator source
         run: |
           git clone https://github.com/brunodev85/winlator.git upstream
           git -C upstream checkout 30aafbdb9eea47b92669201621e03cd2cf04540d
           git -C upstream submodule update --init --recursive
           test "$(git -C upstream/app rev-parse HEAD)" = "a030f552f452158a2db64fdb32b490fa19c0b48d"
 
-      - name: Fetch pinned NLEE engine
-        run: |
-          git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout f73558124993bfba7b04c33c2463f0281e450c0a
-
-      - name: Run NLEE runtime preflight tests
-        run: mvn -B -f nlee-engine/tests/archive-verifier/pom.xml test
-
-      - name: Apply NLEE integration
-        run: bash scripts/integrate-winlator.sh "$GITHUB_WORKSPACE/upstream/app" "$GITHUB_WORKSPACE/nlee-engine"
-
-      - name: Build debug APK (ARM64)
+      - name: Build untouched upstream APK
         run: |
           cd upstream/app
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleDebug
 
-      - name: Verify APK output
+      - name: Verify APK exists
         run: |
           APK="$(find upstream/app/app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
           test -n "$APK"
+          test -s "$APK"
           echo "APK_PATH=$APK" >> "$GITHUB_ENV"
-          unzip -l "$APK" | grep -E 'lib/arm64-v8a/libnlee_jni.so'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeInstaller;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimePackageVerifier;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimePackageDialog;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeStorageBudgetPolicy;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeSafeDirectoryTree;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeInstallRecovery;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeContainerRuntimeProfile;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeBox64RuntimeLayout;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfDynamicInfo;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfSymbolVersions;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeDependencyResolver;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeLaunchResolver;'
-          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeExecutionPreflight;'
 
-      - name: Upload debug APK
+      - name: Upload baseline APK
         uses: actions/upload-artifact@v4
         with:
-          name: NLEE-Winlator-arm64-debug
+          name: Winlator-upstream-arm64-debug
           path: ${{ env.APK_PATH }}
           if-no-files-found: error
           retention-days: 14
