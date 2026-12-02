@@ -44,6 +44,8 @@ def replace_once(rel, old, new):
 java_dest = app / "src/main/java/com/winlator/nlee/NleeNativeBridge.java"
 java_dest.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeNativeBridge.java", java_dest)
+discovery_dest = java_dest.with_name("NleeRuntimeDiscovery.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimeDiscovery.java", discovery_dest)
 
 # Keep the NLEE source snapshot inside the APK source tree for a reproducible native build.
 nlee_dest = app / "src/main/cpp/nlee-engine"
