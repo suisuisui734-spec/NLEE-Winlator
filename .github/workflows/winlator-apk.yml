@@ -47,7 +47,7 @@ jobs:
       - name: Fetch pinned NLEE engine
         run: |
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout a0e9c7fd36c6568238a6e25eb4df796bf4e142be
+          git -C nlee-engine checkout e9f98e24cb1d196f18ee5ac80cfeafff939cffc9
 
       - name: Apply NLEE integration
         run: bash scripts/integrate-winlator.sh "$GITHUB_WORKSPACE/upstream/app" "$GITHUB_WORKSPACE/nlee-engine"
@@ -74,6 +74,7 @@ jobs:
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeBox64RuntimeLayout;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeElfDynamicInfo;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeDependencyResolver;'
+          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeRuntimeLaunchResolver;'
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
