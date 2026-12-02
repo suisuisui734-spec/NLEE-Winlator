@@ -92,9 +92,12 @@ jobs:
           CANDIDATE="artifacts/box64-0.4.4-nlee-lto.tzst"
           zstd -t "$OFFICIAL"
           zstd -t "$CANDIDATE"
+          normalize_tar_paths() {
+            tar -tf - | sed 's#^\./##' | sed '/^$/d' | sort
+          }
           diff -u \
-            <(zstd -dc "$OFFICIAL" | tar -tf - | sort) \
-            <(zstd -dc "$CANDIDATE" | tar -tf - | sort)
+            <(zstd -dc "$OFFICIAL" | normalize_tar_paths) \
+            <(zstd -dc "$CANDIDATE" | normalize_tar_paths)
           echo "Official and candidate archive paths match." | tee artifacts/package-layout-check.txt
           zstd -dc "$CANDIDATE" | tar -tf - | tee -a artifacts/package-layout-check.txt
 
