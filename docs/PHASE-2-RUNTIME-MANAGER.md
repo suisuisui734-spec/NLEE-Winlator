@@ -80,7 +80,8 @@ The inventory classifier is also read-only: platform code must still discover ac
 - [x] Runtime metadata model and validator.
 - [x] Host unit tests for version, digest, ABI, dependency, duplicate, and Box64 gate checks.
 - [x] Add runtime catalog source to Android NLEE core build.
-- [ ] Runtime inventory from live Winlator containers.
+- [x] Read-only runtime discovery adapter for Box64, selected Wine, glibc presence, DXVK, and VKD3D.
+- [ ] Wire discovery results into a runtime inventory screen.
 - [ ] UI for browsing/selecting installed runtime versions.
 - [ ] Verified external runtime installation and rollback.
 
