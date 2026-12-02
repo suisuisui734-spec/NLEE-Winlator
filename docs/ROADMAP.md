@@ -6,7 +6,8 @@
 - [x] Add tests for package-rooted interpreter resolution, unapproved external interpreters, and traversal rejection.
 - [x] Correct the dynamic ELF test fixture to write actual NUL string-table separators.
 - [x] Dedicated Maven preflight suite: 56 tests passed, 0 failures on commit `6005178`.
-- [ ] Complete the ARM64 JNI CI run and APK integration build.
+- [x] ARM64 JNI CI passed on the pinned Engine revision.
+- [ ] Complete the Winlator APK integration build with this revision.
 - [ ] Perform device-level linker/SELinux and actual process-launch validation before enabling alternate Box64.
 
 ## ELF interpreter compatibility hardening
