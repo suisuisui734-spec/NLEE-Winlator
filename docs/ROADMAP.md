@@ -1,3 +1,11 @@
+## Launch boundary safeguards
+
+- [x] Add integration-time assertions that NLEE environment policy follows the Winlator Box64 preset.
+- [x] Assert per-container/user environment overrides remain later than NLEE policy and before process execution.
+- [x] Assert the dry-run Box64 runtime resolver is not called by the live launcher.
+- [ ] Validate these assertions against the pinned upstream source in GitHub Actions.
+- [ ] Only consider runtime execution after Android app-private executable and dynamic-linker behavior are tested on-device.
+
 # Roadmap
 
 - [x] Create a clean repository and document the hybrid architecture.
