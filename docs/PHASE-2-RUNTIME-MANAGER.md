@@ -73,7 +73,7 @@ The NLEE-Engine now contains a read-only C++ runtime metadata validator:
 
 It validates the known component IDs, version-token syntax, SHA-256 syntax, package ABI, duplicate components, dependency presence, and the currently audited Box64 version gate (0.4.4). The host CMake test suite passed for this implementation. The Android integration script also includes the catalog source in `nlee_core`.
 
-This is not yet a package downloader, archive extractor, runtime inventory UI, or installer. The SHA-256 value is validated as metadata here; actual package bytes must still be hashed before any future installation. Signature verification, archive traversal protection, staging, activation, and rollback remain mandatory before installation is enabled.
+The inventory classifier is also read-only: platform code must still discover actual container runtimes and pass trusted metadata into it. This is not yet a package downloader, archive extractor, runtime inventory UI, or installer. The SHA-256 value is validated as metadata here; actual package bytes must still be hashed before any future installation. Signature verification, archive traversal protection, staging, activation, and rollback remain mandatory before installation is enabled.
 
 ## Current implementation status
 
@@ -83,3 +83,14 @@ This is not yet a package downloader, archive extractor, runtime inventory UI, o
 - [ ] Runtime inventory from live Winlator containers.
 - [ ] UI for browsing/selecting installed runtime versions.
 - [ ] Verified external runtime installation and rollback.
+
+
+## Runtime inventory implementation
+
+The engine now exposes a read-only inventory classifier:
+
+- `nlee-core/include/nlee/runtime_inventory.h`
+- `nlee-core/src/runtime_inventory.cpp`
+- `tests/runtime_inventory_test.cpp`
+
+The classifier distinguishes available, installed, selected, incompatible, and invalid entries. It validates metadata and ABI before allowing an installed package to satisfy another runtime's dependency. It does not scan Winlator directories itself; the Android adapter and UI are the next implementation step. The module is included in the Android CMake integration source list.
