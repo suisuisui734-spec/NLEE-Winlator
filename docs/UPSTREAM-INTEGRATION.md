@@ -10,7 +10,7 @@ The integration build uses these exact source revisions:
 | Winlator app submodule | `brunodev85/winlator-app` | `a030f552f452158a2db64fdb32b490fa19c0b48d` |
 | Vortek submodule | `brunodev85/vortek` | `b1730c5def9b575672e671aee11d79ae7adc63d1` |
 | Gladio submodule | `brunodev85/gladio` | `116c0d14dedbea3bd057f98f1db138bb1efe225e` |
-| NLEE engine | `suisuisui734-spec/NLEE-Engine` | `16ff972cf41859efad6d70d07b7e4f149a0eb08a` |
+| NLEE engine | `suisuisui734-spec/NLEE-Engine` | `c32f167446ebe97d65c7143699a0f2d6e989646e` |
 
 The root Winlator repository uses Git submodules for its app, Vortek, and Gladio projects. The build workflow checks out the root commit and initializes those exact gitlinks before applying the NLEE patch.
 
@@ -47,6 +47,7 @@ The Settings screen exposes an opt-in toggle and policy selector. NLEE is disabl
 ## Current verification status
 
 - Source revisions and submodule pins: audited.
+- Read-only runtime discovery adapter: added for Box64, selected Wine, glibc presence, DXVK, and VKD3D; it is copied into the Android app source by the integration patcher.
 - Launch boundary and environment merge order: audited.
 - NLEE Java/JNI API and Box64 version gate: audited.
 - Integration patcher and ARM64 APK workflow: committed to NLEE-Winlator.
