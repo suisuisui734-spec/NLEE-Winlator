@@ -20,7 +20,8 @@
 - [x] Extend native archive policy to reject file/directory path-tree conflicts and add tests for parent-file collisions, case-insensitive tree conflicts, control characters, aggregate expansion limits, and invalid zero limits.
 - [x] Harden Android TAR.ZST verification against file/directory ancestor conflicts in either archive order and enforce the path limit in UTF-8 bytes.
 - [x] Extract Android TAR path/tree validation into a dependency-free Java policy and add host regression tests for traversal, malformed paths, duplicate/case collisions, file/directory ancestor conflicts, and UTF-8 path length.
-- [ ] Add compressed TAR.ZST fixture tests and installer failure-injection coverage (truncated Zstandard streams, low storage, symlinked parents, interrupted staging, failed activation, and no partial publication).
+- [x] Add Maven-hosted compressed TAR.ZST verifier fixtures for valid archives, digest mismatch, truncated Zstandard data, symbolic/hard links, traversal, duplicate/case-colliding paths, and file/directory ancestor conflicts.
+- [ ] Add installer failure-injection coverage (low storage, symlinked parents, interrupted staging, failed activation, and no partial publication).
 - [x] Harden package snapshot staging with compressed-size and free-space checks; reject symlinked dependency pointers and targets.
 - [ ] Add publisher signature verification where upstream signing metadata is available; SHA-256 alone does not authenticate the publisher.
 - [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
