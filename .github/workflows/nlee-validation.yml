@@ -21,7 +21,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++
+          sudo apt-get install -y cmake ninja-build g++ maven
 
       - name: Prepare NLEE source
         run: bash scripts/prepare-nlee.sh
@@ -31,6 +31,9 @@ jobs:
           mkdir -p build-java-tests
           javac -d build-java-tests .deps/NLEE-Engine/android-bridge/src/main/java/com/winlator/nlee/NleeArchivePathPolicy.java .deps/NLEE-Engine/tests/java/com/winlator/nlee/NleeArchivePathPolicyTest.java
           java -cp build-java-tests com.winlator.nlee.NleeArchivePathPolicyTest
+
+      - name: Run compressed TAR.ZST verifier fixtures
+        run: mvn --batch-mode --file .deps/NLEE-Engine/tests/archive-verifier/pom.xml test
 
       - name: Configure
         run: cmake -S .deps/NLEE-Engine -B build-host -G Ninja -DCMAKE_BUILD_TYPE=Release
