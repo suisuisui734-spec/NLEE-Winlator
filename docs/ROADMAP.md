@@ -8,8 +8,12 @@
 - [x] Add an opt-in Java/JNI integration patcher with fail-open version validation.
 - [x] Preserve per-container/user environment overrides by applying NLEE before the final user environment merge.
 - [x] Add an ARM64 APK workflow and APK JNI-library verification.
-- [ ] Run the end-to-end APK workflow and fix any build failures.
-- [ ] Add automated tests for launch fallback and user override precedence.
+- [x] Complete the first end-to-end ARM64 debug APK build and verify lib/arm64-v8a/libnlee_jni.so is packaged.
+- [ ] Add automated integration tests for launch fallback and user override precedence.
+- [ ] Implement the NLEE Runtime Catalog (read-only inventory and compatibility validation).
+- [ ] Implement signed/checksummed, optional runtime installation with rollback.
+- [ ] Add versioned Box64 runtime selection without changing the existing default until validated.
+- [ ] Add Wine/glibc runtime profiles with isolated container data.
 - [ ] Install and smoke-test on the target Android device.
 - [ ] Run controlled repeated benchmarks before making performance claims.
 
