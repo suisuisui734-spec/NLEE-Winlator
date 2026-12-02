@@ -6,7 +6,7 @@ DEPS="$ROOT/.deps"
 NLEE_DIR="$DEPS/NLEE-Engine"
 NLEE_URL="https://github.com/suisuisui734-spec/NLEE-Engine.git"
 # Pin reviewed Android archive-tree validation and native policy together.
-NLEE_COMMIT="bb2bb3c1544bcbed6cbccbdb192e9c8d85e0fd27"
+NLEE_COMMIT="90c6235018dd05290411f1bc41559fe29651381f"
 
 mkdir -p "$DEPS"
 if [[ ! -d "$NLEE_DIR/.git" ]]; then
