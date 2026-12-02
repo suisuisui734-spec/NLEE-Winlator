@@ -102,3 +102,17 @@ The classifier distinguishes available, installed, selected, incompatible, and i
 The integration patch now adds a read-only inventory panel to Winlator Settings. It lists the existing containers, scans the selected container on selection or refresh, and reports the detected Box64, Wine, glibc, DXVK, and VKD3D status, version when reliably known, and a short diagnostic. The panel does not download, extract, activate, or replace runtimes. Unknown versions remain explicitly marked as unknown; the UI does not infer versions from filenames or DLL presence.
 
 The APK workflow is running for this UI integration. The screen is considered build-validated only after the workflow completes successfully. Device rendering and actual runtime detection still require a physical-device smoke test.
+
+
+## Phase 3 — Optional runtime package verification foundation
+
+The NLEE Engine now includes a read-only package verification layer for optional `.tar.zst` packages:
+
+- `NleeRuntimePackageVerifier` hashes the actual compressed package bytes with SHA-256 and compares the result with the expected digest before parsing the archive.
+- The TAR.ZST inspection rejects absolute paths, parent traversal, malformed separators, duplicate/case-colliding paths, symbolic links, hard links, special filesystem entries, excessive entry counts, oversized files, and excessive expanded size.
+- The portable C++ archive policy API mirrors the path, link, duplicate, and size constraints and has host unit tests.
+- The Android integration copies the verifier into Winlator and compiles the portable archive policy into `libnlee_jni`'s core dependency.
+
+This is **verification only**. It does not download packages, extract them, select a runtime, or modify a container. The next implementation step is a staging installer that extracts into a fresh isolated directory, validates the resulting tree, and only then activates it atomically while preserving the previous runtime for rollback. Do not use the existing general-purpose `TarCompressorUtils.extract` for untrusted runtime archives: it currently writes entries directly and creates symlinks without these preflight checks.
+
+Default archive limits currently are 200,000 entries, 16 GiB per entry, and 64 GiB total expanded size. These are defensive upper bounds, not estimates of required free storage. A later installer must independently check available storage and avoid touching the active runtime until staging succeeds.
