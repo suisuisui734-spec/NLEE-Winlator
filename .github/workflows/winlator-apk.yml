@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/integrate-winlator.sh"
+      - "scripts/prepare-nlee.sh"
       - ".github/workflows/winlator-apk.yml"
       - "docs/UPSTREAM-INTEGRATION.md"
 
@@ -46,7 +47,7 @@ jobs:
       - name: Fetch pinned NLEE engine
         run: |
           git clone https://github.com/suisuisui734-spec/NLEE-Engine.git nlee-engine
-          git -C nlee-engine checkout 16ff972cf41859efad6d70d07b7e4f149a0eb08a
+          git -C nlee-engine checkout 223104925abc444ecc5eca5b292a7ac5aa64ba4f
 
       - name: Apply NLEE integration
         run: bash scripts/integrate-winlator.sh "$GITHUB_WORKSPACE/upstream/app" "$GITHUB_WORKSPACE/nlee-engine"
