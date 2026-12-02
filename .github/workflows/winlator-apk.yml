@@ -71,6 +71,7 @@ jobs:
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeSafeDirectoryTree;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeInstallRecovery;'
           unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeContainerRuntimeProfile;'
+          unzip -p "$APK" 'classes*.dex' | strings | grep -F 'Lcom/winlator/nlee/NleeBox64RuntimeLayout;'
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
