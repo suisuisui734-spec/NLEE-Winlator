@@ -60,6 +60,7 @@ add_library(nlee_core STATIC
     ${NLEE_ENGINE_ROOT}/nlee-core/src/execution_profile.cpp
     ${NLEE_ENGINE_ROOT}/nlee-core/src/box64_controller.cpp
     ${NLEE_ENGINE_ROOT}/nlee-core/src/runtime_catalog.cpp
+    ${NLEE_ENGINE_ROOT}/nlee-core/src/runtime_inventory.cpp
 )
 target_include_directories(nlee_core PUBLIC ${NLEE_ENGINE_ROOT}/nlee-core/include)
 target_compile_features(nlee_core PUBLIC cxx_std_17)
