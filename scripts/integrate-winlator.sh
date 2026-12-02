@@ -62,6 +62,8 @@ recovery_dest = java_dest.with_name("NleeInstallRecovery.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeInstallRecovery.java", recovery_dest)
 profile_dest = java_dest.with_name("NleeContainerRuntimeProfile.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeContainerRuntimeProfile.java", profile_dest)
+box64_layout_dest = java_dest.with_name("NleeBox64RuntimeLayout.java")
+shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeBox64RuntimeLayout.java", box64_layout_dest)
 package_dialog_dest = java_dest.with_name("NleeRuntimePackageDialog.java")
 shutil.copy2(nlee / "android-bridge/src/main/java/com/winlator/nlee/NleeRuntimePackageDialog.java", package_dialog_dest)
 
